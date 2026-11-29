@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { generateSecretKey, getPublicKey, nip19 } from "nostr-tools";
-import { aheadFrom, audienceFrom, blankCover, coverFrom, isNpub, rowsOf } from "./cover.ts";
+import { isNpub } from "@tollbooth-dpyc/web";
+import { aheadFrom, audienceFrom, blankCover, coverFrom, rowsOf } from "./cover.ts";
 import { endOfDay } from "./when.ts";
 
 const npub = () => nip19.npubEncode(getPublicKey(generateSecretKey()));
@@ -51,7 +52,8 @@ test("isNpub is true for an exact npub, lowercase or all-uppercase, and nothing 
   assert.deepEqual(each(isNpub), {
     valid: true, uppercase: true, mixedCase: false, hex: false, leadingSpace: false, trailingWhitespace: false,
     nostrUri: false, badChecksum: false, nsec: false, note: false, nprofile: false,
-    npub33Bytes: true, npub31Bytes: true, truncated: false, empty: false, null: false,
+    // Were true: nostr-tools reads any length. The SDK reads only a 32-byte key.
+    npub33Bytes: false, npub31Bytes: false, truncated: false, empty: false, null: false,
   });
 });
 
@@ -69,8 +71,9 @@ test("an audience keeps each npub as it was typed, and names the first word that
     nsec: not("nsec"),
     note: not("note"),
     nprofile: not("nprofile"),
-    npub33Bytes: { audience: [SHAPES.npub33Bytes] },
-    npub31Bytes: { audience: [SHAPES.npub31Bytes] },
+    // Were taken into the audience; see isNpub.
+    npub33Bytes: not("npub33Bytes"),
+    npub31Bytes: not("npub31Bytes"),
     truncated: not("truncated"),
     empty: { problem: { key: "form.needAudience" } },
     null: "throws Cannot read properties of null (reading 'split')",
