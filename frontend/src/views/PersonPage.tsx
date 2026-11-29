@@ -10,7 +10,7 @@ import { ROLE_MARK } from "../components/RankLine";
 import Waiting from "../components/Waiting";
 import { useT } from "../i18n";
 import type { MessageKey } from "../i18n/en.ts";
-import { isNpub } from "../lib/cover";
+import { isNpub } from "@tollbooth-dpyc/web";
 import { REP_ROLES, standingIn, type RepRole } from "../lib/reputation";
 import { useReputation } from "../lib/useReputation";
 import type { Reputation, VerdictCounts } from "../lib/tasks";

@@ -4,7 +4,7 @@
  * can say what to fix; Task Booth checks everything again.
  */
 
-import { nip19 } from "nostr-tools";
+import { isNpub } from "@tollbooth-dpyc/web";
 import type { Said } from "../i18n/index.ts";
 import { failDays, failFrom, hoursOf, rowOf, type LateStep, type Unit } from "./late.ts";
 import { MAX_AHEAD_PCT, MAX_MILESTONES, withinCap } from "./money.ts";
@@ -56,14 +56,6 @@ export function failHoursOf(rows: Pick<CoverRows, "failAfter" | "failUnit">): nu
   return "hours" in made ? made.hours : 0;
 }
 
-export const isNpub = (text: string) => {
-  try {
-    return nip19.decode(text).type === "npub";
-  } catch {
-    return false;
-  }
-};
-
 const whole = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : NaN);
 
 /** The npubs in a pasted list, one per line or separated by spaces or commas, or what to fix. */
@@ -71,15 +63,8 @@ export function audienceFrom(text: string): { audience: string[] } | { problem: 
   const words = [...new Set(text.split(/[\s,;]+/).map((w) => w.trim()).filter(Boolean))];
   if (!words.length) return { problem: { key: "form.needAudience" } };
   if (words.length > MAX_AUDIENCE) return { problem: { key: "form.audienceTooMany", vars: { max: MAX_AUDIENCE } } };
-  for (const word of words) {
-    let kind = "";
-    try {
-      kind = nip19.decode(word).type;
-    } catch {
-      kind = "";
-    }
-    if (kind !== "npub") return { problem: { key: "form.notAnNpub", vars: { text: word.slice(0, 24) } } };
-  }
+  const notOne = words.find((word) => !isNpub(word));
+  if (notOne !== undefined) return { problem: { key: "form.notAnNpub", vars: { text: notOne.slice(0, 24) } } };
   return { audience: words };
 }
 

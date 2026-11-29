@@ -2,7 +2,7 @@
 
 import { Link } from "react-router-dom";
 import { useT } from "../i18n";
-import { isNpub } from "../lib/cover";
+import { isNpub } from "@tollbooth-dpyc/web";
 import { standingIn, type RepRole } from "../lib/reputation";
 import { useReputation } from "../lib/useReputation";
 import { personHref } from "./Person";
