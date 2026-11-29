@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { generateSecretKey, getPublicKey, nip19 } from "nostr-tools";
-import { aheadFrom, audienceFrom, blankCover, coverFrom, rowsOf } from "./cover.ts";
+import { aheadFrom, audienceFrom, blankCover, coverFrom, isNpub, rowsOf } from "./cover.ts";
 import { endOfDay } from "./when.ts";
 
 const npub = () => nip19.npubEncode(getPublicKey(generateSecretKey()));
@@ -14,6 +14,67 @@ test("an audience is npubs, however they were pasted, each once", () => {
   assert.deepEqual(audienceFrom(""), { problem: { key: "form.needAudience" } });
   const bad = audienceFrom(`${a} nsec1notthis`);
   assert.ok("problem" in bad && bad.problem.key === "form.notAnNpub");
+});
+
+/** Every shape of text a person page or an audience has been handed as an npub. NSEC is NPUB's own secret key. */
+const SECRET = new Uint8Array(32).fill(7);
+const HEX = getPublicKey(SECRET);
+const NPUB = nip19.npubEncode(HEX);
+const SHAPES: Record<string, unknown> = {
+  valid: NPUB,
+  uppercase: NPUB.toUpperCase(),
+  mixedCase: `N${NPUB.slice(1)}`,
+  hex: HEX,
+  leadingSpace: ` ${NPUB}`,
+  trailingWhitespace: `${NPUB}\n`,
+  nostrUri: `nostr:${NPUB}`,
+  badChecksum: NPUB.slice(0, -1) + (NPUB.endsWith("q") ? "p" : "q"),
+  nsec: nip19.nsecEncode(SECRET),
+  note: nip19.noteEncode("22".repeat(32)),
+  nprofile: nip19.nprofileEncode({ pubkey: HEX, relays: [] }),
+  npub33Bytes: nip19.encodeBytes("npub", new Uint8Array(33).fill(0x33)),
+  npub31Bytes: nip19.encodeBytes("npub", new Uint8Array(31).fill(0x31)),
+  truncated: "npub1abc123",
+  empty: "",
+  null: null,
+};
+const each = (fn: (text: string) => unknown) =>
+  Object.fromEntries(Object.entries(SHAPES).map(([name, text]) => {
+    try {
+      return [name, fn(text as string)];
+    } catch (e) {
+      return [name, `throws ${(e as Error).message}`];
+    }
+  }));
+
+test("isNpub is true for an exact npub, lowercase or all-uppercase, and nothing looser", () => {
+  assert.deepEqual(each(isNpub), {
+    valid: true, uppercase: true, mixedCase: false, hex: false, leadingSpace: false, trailingWhitespace: false,
+    nostrUri: false, badChecksum: false, nsec: false, note: false, nprofile: false,
+    npub33Bytes: true, npub31Bytes: true, truncated: false, empty: false, null: false,
+  });
+});
+
+test("an audience keeps each npub as it was typed, and names the first word that is not one", () => {
+  const not = (name: string) => ({ problem: { key: "form.notAnNpub", vars: { text: (SHAPES[name] as string).slice(0, 24) } } });
+  assert.deepEqual(each(audienceFrom), {
+    valid: { audience: [NPUB] },
+    uppercase: { audience: [NPUB.toUpperCase()] },
+    mixedCase: not("mixedCase"),
+    hex: not("hex"),
+    leadingSpace: { audience: [NPUB] },
+    trailingWhitespace: { audience: [NPUB] },
+    nostrUri: not("nostrUri"),
+    badChecksum: not("badChecksum"),
+    nsec: not("nsec"),
+    note: not("note"),
+    nprofile: not("nprofile"),
+    npub33Bytes: { audience: [SHAPES.npub33Bytes] },
+    npub31Bytes: { audience: [SHAPES.npub31Bytes] },
+    truncated: not("truncated"),
+    empty: { problem: { key: "form.needAudience" } },
+    null: "throws Cannot read properties of null (reading 'split')",
+  });
 });
 
 test("milestones fall due after today and by the needed-by day, soonest first", () => {
