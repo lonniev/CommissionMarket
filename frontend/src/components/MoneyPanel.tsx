@@ -13,9 +13,9 @@ import { CircleCheck, Clock, Zap } from "lucide-react";
 import { Tx, useLanguageLocale } from "@tollbooth-dpyc/web/react";
 import { useT, WORDS } from "../i18n";
 import { formatSats } from "@tollbooth-dpyc/web";
-import { paidAhead, shareOf } from "../lib/money";
+import { paidAhead } from "../lib/money";
+import { paymentsOf } from "../lib/payments";
 import { waitsOnTheirRequest } from "../lib/problems";
-import { topSats } from "../lib/rubric";
 import { confirmArrived, invoiceFor, type Invoice, type Payment, type Task } from "../lib/tasks";
 import HandIn from "./HandIn";
 import InvoicePanel, { keptInvoice } from "./InvoicePanel";
@@ -106,33 +106,14 @@ export default function MoneyPanel({ task, payout, now, onChanged }: {
   task: Task; payout: Invoice | null; now: number; onChanged: (task: Task) => void;
 }) {
   const t = useT();
-  const top = topSats(task.rubric);
-  const claimed = !!task.performer;
-  const working = task.standing === "claimed" || task.standing === "done";
-  const rows: Row[] = [];
-
-  if (task.deposit_pct > 0) {
-    const d = task.deposit;
-    rows.push({
-      payment: { kind: "deposit" }, label: t("money.deposit", { pct: task.deposit_pct }),
-      sats: d?.sats ?? shareOf(top, task.deposit_pct), dueAt: 0, paidAt: d?.paid_at ?? null,
-      kept: d ? keptInvoice(d) : null, open: claimed && !!d && working,
-    });
-  }
-  task.milestones.forEach((m, index) => rows.push({
-    payment: { kind: "milestone", index }, label: t("money.milestone", { name: m.name, pct: m.pct }),
-    sats: m.sats ?? shareOf(top, m.pct), dueAt: m.due_at, paidAt: m.paid_at ?? null,
-    kept: keptInvoice(m), open: claimed && working,
-  }));
-
   const graded = task.assessment;
+  const labelOf = (p: Payment) => p.kind === "deposit" ? t("money.deposit", { pct: task.deposit_pct })
+    : p.kind === "milestone" ? t("money.milestone", { name: task.milestones[p.index].name, pct: task.milestones[p.index].pct })
+    : t("money.award", { grade: graded?.grade ?? "" });
+  const rows: Row[] = paymentsOf(task).map(({ kept, ...row }) => ({
+    ...row, label: labelOf(row.payment), kept: row.payment.kind === "award" ? payout : kept ? keptInvoice(kept) : null,
+  }));
   const ahead = graded?.paid_ahead_sats ?? paidAhead(task.deposit, task.milestones);
-  if (graded) {
-    rows.push({
-      payment: { kind: "award" }, label: t("money.award", { grade: graded.grade }), sats: graded.sats, dueAt: 0,
-      paidAt: task.paid_at ?? null, kept: payout, open: task.standing === "owed",
-    });
-  }
 
   if (!rows.length) return null;
 

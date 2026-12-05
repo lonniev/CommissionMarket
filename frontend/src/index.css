@@ -150,6 +150,29 @@ body::before {
 .row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; font-size: 0.875rem; }
 .needs-you { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--tb-accent); font-weight: 600; }
 
+/* Hire or Studio: one npub's two lenses. */
+.lens-switch { display: inline-flex; flex-wrap: nowrap; gap: 0.25rem; }
+.lens-switch .chip { white-space: nowrap; }
+
+/* The Studio: totals across clients, then one group per client. */
+.studio-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+@media (min-width: 75rem) {
+  .studio-totals { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+.studio-total { display: grid; gap: 0.25rem; align-content: start; }
+.studio-total dd { justify-self: end; }
+.studio-total-due { box-shadow: inset 3px 0 0 var(--tb-accent); }
+@media (max-width: 40rem) {
+  .studio-totals { gap: 0.5rem; }
+  .studio-total { padding: 0.75rem; }
+  .studio-total .sats-big > .num:first-child { font-size: 1.125rem; }
+}
+.studio-client-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.75rem; }
+.studio-client-facts { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0.25rem 1rem; }
+.studio-fact { display: inline-flex; align-items: baseline; gap: 0.375rem; white-space: nowrap; }
+.studio-row-money { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1rem; padding: 0 0.5rem 0.625rem; }
+.studio-finished > summary { cursor: pointer; color: var(--tb-muted); font-weight: 600; padding: 0.25rem 0.5rem; }
+
 /* Amounts: sats, and what they are worth today. */
 .sats { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0.125rem 0.5rem; white-space: nowrap; }
 .sats > .num:first-child { font-weight: 650; }
