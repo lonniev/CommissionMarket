@@ -7,7 +7,7 @@
 import { tourTarget, useTour } from "@tollbooth-dpyc/web/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { RefreshCw, UserPen } from "lucide-react";
+import { RefreshCw, Send, UserPen } from "lucide-react";
 import CommissionRow from "../components/CommissionRow";
 import { Person } from "../components/Person";
 import RankLine from "../components/RankLine";
@@ -115,6 +115,7 @@ export default function Studio() {
       <div className="toolbar">
         <h1 className="page-title">{t("studio.title")}</h1>
         <div className="toolbar-actions">
+          <Link to="/studio/pitches" className="chip"><Send size={16} aria-hidden />{t("studio.pitches")}</Link>
           <Link to="/studio/profile" className="chip"><UserPen size={16} aria-hidden />{t("studio.profile")}</Link>
           <button type="button" className="icon-btn" onClick={() => void load()} aria-label={t("actions.lookAgain")} title={t("actions.lookAgain")} {...tourTarget("studio.refresh")}>
             <RefreshCw size={18} aria-hidden />

@@ -1,10 +1,14 @@
-/** Every commission you can see: open to you, posted by you, or yours to deliver. */
+/**
+ * Every commission you can see: open to you, posted by you, or yours to deliver; and the pitches artists
+ * sent you, read only when that tab is opened (each read is a paid call).
+ */
 
 import { tourTarget, useTour } from "@tollbooth-dpyc/web/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, FolderOpen, Plus, RefreshCw, Search, X } from "lucide-react";
 import CommissionRow from "../components/CommissionRow";
+import PitchList from "../components/PitchList";
 import { Person, shortNpub } from "../components/Person";
 import StandingBadge from "../components/StandingBadge";
 import Waiting from "../components/Waiting";
@@ -15,7 +19,7 @@ import { isFinished, standingKey, type Standing } from "../lib/moves";
 import { listTasks, type Task } from "../lib/tasks";
 import { useProjectNames } from "../lib/useProjectNames";
 
-type Tab = "open" | "posted" | "working" | "orgs" | "finished";
+type Tab = "open" | "posted" | "working" | "orgs" | "finished" | "pitches";
 
 const TABS: { tab: Tab; label: MessageKey }[] = [
   { tab: "open", label: "list.open" },
@@ -97,9 +101,19 @@ export default function Commissions() {
             {t(label)} <span className="num muted">({counts[k] ?? 0})</span>
           </button>
         ))}
+        <button type="button" role="tab" aria-selected={tab === "pitches"} className={tab === "pitches" ? "chip chip-on" : "chip"} onClick={() => setTab("pitches")}>
+          {t("list.pitches")}
+        </button>
       </div>
 
-      {(inThisTab.length >= BROWSE_FROM || query || inThisTab.some((x) => x.project_id)) && (
+      {tab === "pitches" && (
+        <section className="grid gap-3">
+          <p className="muted">{t("pitch.receivedSays")}</p>
+          <PitchList role="received" />
+        </section>
+      )}
+
+      {tab !== "pitches" && (inThisTab.length >= BROWSE_FROM || query || inThisTab.some((x) => x.project_id)) && (
         <div className="browse" {...tourTarget("commissions.browse")}>
           <label className="browse-search">
             <Search size={18} aria-hidden />
@@ -133,7 +147,7 @@ export default function Commissions() {
         </div>
       )}
 
-      <section className="card panel grid gap-3" {...tourTarget("commissions.list")}>
+      {tab !== "pitches" && <section className="card panel grid gap-3" {...tourTarget("commissions.list")}>
         {problem && <p className="error">{problem}</p>}
         {!tasks && !problem && <Waiting heading={t("waiting.fetchingList")} />}
         {tasks && !inThisTab.length && <p className="muted">{t(`list.empty.${tab}`)}</p>}
@@ -150,7 +164,7 @@ export default function Commissions() {
             {list(g.rows)}
           </div>
         ))}
-      </section>
+      </section>}
     </div>
   );
 }

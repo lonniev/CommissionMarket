@@ -47,6 +47,7 @@ A Project carries a budget, a circle of professionals and default cover terms, a
 - **Studio:** every commission a person is the professional on, one group per client, with what has arrived, what is due now and what waits on them. Each client sees only their own commissions with that professional.
 - **Artist profile:** a headline, disciplines, a rate card in sats, availability and portfolio links, kept with `taskbooth_save_artist_profile`. Nothing lists it. It is private (only the artist) or invite-only (the npubs the artist names); `taskbooth_get_artist_profile` reads it, and a viewer never sees who else may. Rates are a starting point: what a client pays is what the commission they post says.
 - **Commission this artist:** from an invited profile, a new commission with the artist as the only professional who may claim it.
+- **Pitches:** an artist offers one client a commission (`taskbooth_send_pitch`): a note and a proposal with grades in sats, read only by the two of them, open 30 days unless set (up to 90), at most 3 open to one client. The client finds it under Commissions → Pitches and either declines it or chooses **Commission from this pitch**, which posts it with `pitch_id` for that artist alone; the pitch then reads as accepted. The artist sees their pitches, and may withdraw an open one, at Studio → Pitches.
 
 ## Also on the site
 

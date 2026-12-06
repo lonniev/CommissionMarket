@@ -156,10 +156,11 @@ test("a form opens with who it already names, or else the Project's circle", () 
   assert.deepEqual(audienceToStart(undefined, undefined), []);
 });
 
-test("commissioning one artist names them, filed in a Project or asking for one first", () => {
+test("commissioning one artist, or from a pitch, says so, filed in a Project or asking for one first", () => {
   const artist = npub();
-  assert.equal(newCommissionHref("", artist), `/commissions/new?artist=${artist}`);
-  assert.equal(newCommissionHref("p1", artist), `/commissions/new?project=p1&artist=${artist}`);
+  assert.equal(newCommissionHref("", { artist }), `/commissions/new?artist=${artist}`);
+  assert.equal(newCommissionHref("p1", { artist }), `/commissions/new?project=p1&artist=${artist}`);
+  assert.equal(newCommissionHref("p1", { pitch: "9f2e" }), "/commissions/new?project=p1&pitch=9f2e");
   assert.equal(newCommissionHref(""), "/commissions/new");
 });
 

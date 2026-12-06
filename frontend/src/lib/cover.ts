@@ -58,12 +58,18 @@ export function failHoursOf(rows: Pick<CoverRows, "failAfter" | "failUnit">): nu
 
 const whole = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : NaN);
 
+/** What a new commission is started from besides its Project: one artist it is for, or a pitch sent to you. */
+export interface StartFrom {
+  artist?: string;
+  pitch?: string;
+}
+
 /**
- * Where a new commission is written, filed in the Project named; with an artist, for them alone.
- * Without a Project the page asks for one first, and keeps the artist.
+ * Where a new commission is written, filed in the Project named; for one artist alone, or from a pitch.
+ * Without a Project the page asks for one first, and keeps the rest.
  */
-export function newCommissionHref(projectId: string, artist = ""): string {
-  const asks = [["project", projectId], ["artist", artist]].filter(([, v]) => v);
+export function newCommissionHref(projectId: string, from: StartFrom = {}): string {
+  const asks = [["project", projectId], ["artist", from.artist ?? ""], ["pitch", from.pitch ?? ""]].filter(([, v]) => v);
   return `/commissions/new${asks.length ? "?" : ""}${asks.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
 }
 

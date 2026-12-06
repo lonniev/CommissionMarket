@@ -245,8 +245,8 @@ export interface Terms {
   cover: CoverInput;
 }
 
-/** Post a commission; filed under an Organization's Project when both ids are given. */
-export const postTask = async (terms: Terms & { org_id?: string; project_id?: string }) =>
+/** Post a commission; filed under an Organization's Project when both ids are given; from a pitch sent to you with its id. */
+export const postTask = async (terms: Terms & { org_id?: string; project_id?: string; pitch_id?: string }) =>
   (await ask<{ task: Task }>("post_task", { ...terms, site: SITE })).task;
 
 /** Change an open commission's terms. Give only what changes. */
