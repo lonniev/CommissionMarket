@@ -24,7 +24,7 @@ test("the Studio counts only commissions you are the professional on", () => {
   assert.deepEqual(booksOf([mine, invited, posted, filed], NOW).flatMap((b) => [...b.open, ...b.finished]).map((t) => t.task_id), ["mine"]);
 });
 
-test("each client's commissions stay in that client's own group, unlike browse.personOf", () => {
+test("each client's commissions stay in that client's own group", () => {
   const a = job({ task_id: "a", purchaser: "npub1one" });
   const b = job({ task_id: "b", purchaser: "npub1two" });
   const c = job({ task_id: "c", purchaser: "npub1one", needed_by: NOW + 1_000 });

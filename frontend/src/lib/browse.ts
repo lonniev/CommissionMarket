@@ -3,6 +3,7 @@
  */
 
 import type { Standing } from "./moves.ts";
+import { clientOf, performs } from "./studio.ts";
 
 export interface Browsable {
   task_id: string;
@@ -13,13 +14,17 @@ export interface Browsable {
   standing: Standing;
   needed_by: number;
   project_id?: string;
+  your_roles: readonly string[];
 }
 
 export type Order = "due" | "person" | "state" | "project";
 
-/** Whose commission it is to you: the professional on it, or the client while nobody has claimed it. */
-export function personOf(task: Pick<Browsable, "performer" | "purchaser">): string {
-  return task.performer ?? task.purchaser;
+/**
+ * The other person on a commission, as you see it: its client when you are the professional on it;
+ * otherwise the professional once claimed, or the client while nobody has claimed it.
+ */
+export function personOf(task: Pick<Browsable, "performer" | "purchaser" | "your_roles">): string {
+  return performs(task) ? clientOf(task) : task.performer ?? task.purchaser;
 }
 
 /**

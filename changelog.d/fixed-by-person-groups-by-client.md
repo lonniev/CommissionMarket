@@ -1,0 +1,1 @@
+- On My work, "By person" groups your commissions by client. Before, every commission you had claimed was grouped under your own name. Seen by the client or an invitee, "By person" is unchanged.
