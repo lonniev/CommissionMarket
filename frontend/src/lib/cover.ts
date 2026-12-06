@@ -58,6 +58,22 @@ export function failHoursOf(rows: Pick<CoverRows, "failAfter" | "failUnit">): nu
 
 const whole = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : NaN);
 
+/**
+ * Where a new commission is written, filed in the Project named; with an artist, for them alone.
+ * Without a Project the page asks for one first, and keeps the artist.
+ */
+export function newCommissionHref(projectId: string, artist = ""): string {
+  const asks = [["project", projectId], ["artist", artist]].filter(([, v]) => v);
+  return `/commissions/new${asks.length ? "?" : ""}${asks.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
+}
+
+/**
+ * Who may claim a commission when its form opens: those it already names; or the one artist it is
+ * written for ("Commission this artist"); or else its Project's circle.
+ */
+export const audienceToStart = (named: readonly string[] | undefined, circle: readonly string[] | undefined, artist = ""): string[] =>
+  [...(named ?? (isNpub(artist) ? [artist] : circle) ?? [])];
+
 /** The npubs in a pasted list, one per line or separated by spaces or commas, or what to fix. */
 export function audienceFrom(text: string): { audience: string[] } | { problem: Said } {
   const words = [...new Set(text.split(/[\s,;]+/).map((w) => w.trim()).filter(Boolean))];
