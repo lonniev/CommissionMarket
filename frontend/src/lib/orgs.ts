@@ -4,9 +4,8 @@
  * filed in them, and may post into them. Only the owner changes them.
  */
 
-import { callTool } from "@tollbooth-dpyc/web";
 import type { CoverRows } from "./cover.ts";
-import type { IpOption } from "./tasks.ts";
+import { ask, type IpOption } from "./tasks.ts";
 
 export type Place = "owner" | "member";
 
@@ -58,17 +57,6 @@ export interface Project extends ProjectSummary {
   defaults: Defaults;
   your_place: Place;
   totals: Totals;
-}
-
-interface Answer {
-  ok?: boolean;
-  error?: string;
-}
-
-async function ask<T>(tool: string, args: Record<string, unknown> = {}): Promise<T> {
-  const r = await callTool<T & Answer>(tool, args);
-  if (r.ok !== true) throw new Error(r.error ?? `${tool} did not answer.`);
-  return r;
 }
 
 export const listOrgs = async () => (await ask<{ organizations: Org[] }>("list_organizations")).organizations;

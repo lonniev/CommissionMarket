@@ -205,11 +205,11 @@ interface Answer {
   error?: string;
 }
 
-/** A Task Booth answer, or its refusal raised as the sentence Task Booth gave. */
 /** This site's name on the tasks it posts. Task Booth serves several sites; each lists its own tasks and every unstamped one. */
 const SITE = "commissionmarket";
 
-async function ask<T>(tool: string, args: Record<string, unknown> = {}): Promise<T> {
+/** A Task Booth answer, or its refusal raised as the sentence Task Booth gave. */
+export async function ask<T>(tool: string, args: Record<string, unknown> = {}): Promise<T> {
   const r = await callTool<T & Answer>(tool, args);
   if (r.ok !== true) throw new Error(r.error ?? `${tool} did not answer.`);
   return r;
