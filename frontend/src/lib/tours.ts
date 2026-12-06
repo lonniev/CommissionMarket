@@ -23,6 +23,7 @@ type Row = [step: string, opts?: { before?: BlockId; side?: Side }];
 /** CommissionMarket's own pages, each a list of its steps in order. */
 export const OWN: Record<string, Row[]> = {
   commissions: [["new"], ["tabs"], ["browse"], ["list", { side: "top" }], ["refresh"]],
+  studio: [["lens"], ["totals"], ["clients", { side: "top" }], ["refresh"]],
   orgs: [["new"], ["list", { side: "top" }]],
   org: [["members", { side: "top" }], ["projects", { side: "top" }], ["newProject"]],
   project: [["budget"], ["circle", { side: "top" }], ["defaults", { side: "top" }], ["commissions", { side: "top" }], ["moveHere"], ["post"]],
@@ -83,6 +84,7 @@ export function tours(t: Translate = tr): Record<string, Tour> {
 export const SHOW_ME: { page: string; href: string; label: MessageKey }[] = [
   { page: "commissions", href: "/commissions", label: "nav.commissions" },
   { page: "compose", href: "/commissions/new", label: "list.new" },
+  { page: "studio", href: "/studio", label: "nav.studio" },
   { page: "orgs", href: "/orgs", label: "nav.orgs" },
   { page: "calendar", href: "/calendar", label: "nav.calendar" },
   { page: "arbitration", href: "/arbitration", label: "nav.arbitration" },

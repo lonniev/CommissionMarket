@@ -1,10 +1,11 @@
 import { lazy, Suspense, useMemo, type ReactNode } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { BookA, BookOpen, BriefcaseBusiness, Building2, CalendarDays, Coffee, Compass, Receipt, Scale, ScrollText, Wallet as WalletIcon } from "lucide-react";
+import { BookA, BookOpen, BriefcaseBusiness, Building2, CalendarDays, Coffee, Compass, Palette, Receipt, Scale, ScrollText, Wallet as WalletIcon } from "lucide-react";
 import { AppShell, SiteNav, TourProvider, Wallet, matchesPath, useAppShell, useTour } from "@tollbooth-dpyc/web/react";
 import Waiting from "./components/Waiting";
 import { useT } from "./i18n";
 import { FiatProvider } from "./lib/FiatContext";
+import { LENS_HREF, readLens } from "./lib/lens";
 import { decorateTileWith } from "./lib/tiles";
 import { tours } from "./lib/tours";
 
@@ -26,6 +27,7 @@ const PersonPage = lazy(() => import("./views/PersonPage"));
 const Org = lazy(() => import("./views/Org"));
 const Orgs = lazy(() => import("./views/Orgs"));
 const Prices = lazy(() => import("./views/Prices"));
+const Studio = lazy(() => import("./views/Studio"));
 const Project = lazy(() => import("./views/Project"));
 const Profile = lazy(() => import("./views/Profile"));
 const Terms = lazy(() => import("./views/Terms"));
@@ -34,6 +36,7 @@ const TermsOfUse = lazy(() => import("./views/TermsOfUse"));
 const PAGES = [
   { href: "/orgs", label: "nav.orgs", icon: <Building2 size={18} aria-hidden /> },
   { href: "/commissions", label: "nav.commissions", icon: <ScrollText size={18} aria-hidden /> },
+  { href: "/studio", label: "nav.studio", icon: <Palette size={18} aria-hidden /> },
   { href: "/calendar", label: "nav.calendar", icon: <CalendarDays size={18} aria-hidden /> },
   { href: "/arbitration", label: "nav.arbitration", icon: <Scale size={18} aria-hidden /> },
   { href: "/learn", label: "nav.learn", icon: <BookOpen size={18} aria-hidden /> },
@@ -165,12 +168,13 @@ function Site() {
         <main className="flex-1">
           <Suspense fallback={<div className="page"><div className="card panel"><Waiting heading={t("waiting.openingPage")} /></div></div>}>
             <Routes>
-              <Route index element={session.signedIn ? <Navigate to="/commissions" replace /> : <Home />} />
-              <Route path="signin" element={session.signedIn ? <Navigate to="/commissions" replace /> : <SignInPage />} />
+              <Route index element={session.signedIn ? <Navigate to={LENS_HREF[readLens()]} replace /> : <Home />} />
+              <Route path="signin" element={session.signedIn ? <Navigate to={LENS_HREF[readLens()]} replace /> : <SignInPage />} />
               <Route path="commissions" element={<SignedIn><Commissions /></SignedIn>} />
               <Route path="commissions/new" element={<SignedIn><NewCommission /></SignedIn>} />
               <Route path="commissions/:taskId" element={<SignedIn><Commission /></SignedIn>} />
               <Route path="commissions/:taskId/edit" element={<SignedIn><EditCommission /></SignedIn>} />
+              <Route path="studio" element={<SignedIn><Studio /></SignedIn>} />
               <Route path="orgs" element={<SignedIn><Orgs /></SignedIn>} />
               <Route path="orgs/:orgId" element={<SignedIn><Org /></SignedIn>} />
               <Route path="orgs/:orgId/projects/:projectId" element={<SignedIn><Project /></SignedIn>} />

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { grouped, matches, type Browsable } from "./browse.ts";
+import { grouped, matches, personOf, type Browsable } from "./browse.ts";
 
 const job = (over: Partial<Browsable>): Browsable => ({
   task_id: "t", title: "A portrait", description: "", purchaser: "npub1client", performer: null, standing: "posted", needed_by: 100, ...over,
@@ -26,4 +26,14 @@ test("by due is one section, soonest first; by person and by state, a section ea
     [["npub1painter", ["c", "a"]], ["npub1client", ["b"]]].sort((x, y) => name(x[0] as string).localeCompare(name(y[0] as string))));
   assert.deepEqual(grouped([a, b, c], "state", said).map((g) => g.key), ["claimed", "posted"]);
   assert.deepEqual(grouped([], "due", name), []);
+});
+
+test("whose commission it is: the professional once claimed, the client while open (pinned as it stands)", () => {
+  assert.equal(personOf(job({})), "npub1client");
+  assert.equal(personOf(job({ performer: "npub1painter", standing: "claimed" })), "npub1painter");
+  // Seen by the professional themselves, a claimed commission's person is that professional, so "by person"
+  // on My work puts every row under your own name. Pinned here as it behaves; the Studio groups by client instead.
+  const mine = [job({ task_id: "a", purchaser: "npub1one", performer: "npub1painter", standing: "claimed" }),
+    job({ task_id: "b", purchaser: "npub1two", performer: "npub1painter", standing: "claimed" })];
+  assert.deepEqual(grouped(mine, "person", name).map((g) => g.key), ["npub1painter"]);
 });
