@@ -21,12 +21,14 @@ import { paymentsOf } from "./payments.ts";
 import { topSats } from "./rubric.ts";
 import type { Task } from "./tasks.ts";
 
-/** The client a commission is for. Not `browse.personOf`, which names the professional once claimed. */
+/** The client a commission is for. */
 export const clientOf = (task: Pick<Task, "purchaser">): string => task.purchaser;
 
+/** Whether the caller is the professional on a commission. */
+export const performs = (task: { your_roles: readonly string[] }): boolean => task.your_roles.includes("performer");
+
 /** Only the commissions the caller is the professional on. */
-export const studioTasks = <T extends Pick<Task, "your_roles">>(tasks: T[]): T[] =>
-  tasks.filter((t) => t.your_roles.includes("performer"));
+export const studioTasks = <T extends Pick<Task, "your_roles">>(tasks: T[]): T[] => tasks.filter(performs);
 
 export interface Money {
   received: number;
