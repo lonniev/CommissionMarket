@@ -5,6 +5,41 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Changes not yet released live in `changelog.d/`, one file per change — see the README there for why, and `scripts/changelog.py` for what folds them in at release time.
 
+## [0.18.0] — 2026-12-05
+
+### Added
+
+- A Studio lens for the professional. One npub, two lenses: Hire (the Commissions page, as before) and Studio (`/studio`). Studio lists only the commissions you are the professional on, one group per client, with what has arrived, what is due now, what is still to come and what is held in escrow, the delivery deadline, and the next move that waits on you. The lens you used last is remembered on this device; Hire stays the default.
+- The rows of the money panel now come from one shared `paymentsOf` in `lib/payments.ts`, which the Studio reads too. Every row, amount and open state is the same as before.
+
+### Changed
+
+- Whether a text is an npub (an audience, the arbiter, the inspector, a person page, a rank line) is now decided by the shared `isNpub` from `@tollbooth-dpyc/web`. Every message is the same; only an npub whose payload is not a 32-byte key, which no one holds, is now refused as "not an npub".
+
+- @tollbooth-dpyc/web 4.9.0 → 4.10.0. Profile → Sponsorship's "Ask by npub or
+  NIP-05" box takes a NIP-05 address (name@domain) as well as an npub, shows
+  who it resolves to before either ask is sent, and says clearly when the
+  domain is unknown, unreachable or blocks browsers (CORS). The operator
+  still receives the npub.
+
+- @tollbooth-dpyc/web 4.5.0 → 4.6.0. The NpubGate sign-in shows an
+  "Open in browser" link for the courier request (`proveStartWithLink`).
+  The existing `proveStart` path is unchanged.
+
+- @tollbooth-dpyc/web 4.6.0 → 4.8.0. The sign-in's awaiting step is compact:
+  a "🔐 Answer in browser" button for the courier request, the confirmation
+  code as a large chip under "Match this code", and less explanatory text.
+  The sign-in calls are unchanged.
+
+- @tollbooth-dpyc/web 4.8.0 → 4.9.0. The sign-in's first step is compact:
+  a "💬 Send message" button, a small 🔒 secure / 🔑 convenient chip,
+  "Generate a new key" as a small control, and less explanatory text.
+  The sign-in calls are unchanged.
+
+### Fixed
+
+- `/.well-known/*`, `/sse` and `/health` answer 404 unless the site ships a real file there. Before, they returned the page with a 200.
+
 ## [0.17.0] — 2026-11-27
 
 ### Added

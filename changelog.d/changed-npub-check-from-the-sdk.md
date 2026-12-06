@@ -1,1 +1,0 @@
-- Whether a text is an npub (an audience, the arbiter, the inspector, a person page, a rank line) is now decided by the shared `isNpub` from `@tollbooth-dpyc/web`. Every message is the same; only an npub whose payload is not a 32-byte key, which no one holds, is now refused as "not an npub".
