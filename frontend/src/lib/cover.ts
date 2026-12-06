@@ -58,6 +58,13 @@ export function failHoursOf(rows: Pick<CoverRows, "failAfter" | "failUnit">): nu
 
 const whole = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : NaN);
 
+/** Where a new commission is written, filed in the Project named. */
+export const newCommissionHref = (projectId: string) => `/commissions/new?project=${encodeURIComponent(projectId)}`;
+
+/** Who may claim a commission when its form opens: those it already names, or else its Project's circle. */
+export const audienceToStart = (named: readonly string[] | undefined, circle: readonly string[] | undefined): string[] =>
+  [...(named ?? circle ?? [])];
+
 /** The npubs in a pasted list, one per line or separated by spaces or commas, or what to fix. */
 export function audienceFrom(text: string): { audience: string[] } | { problem: Said } {
   const words = [...new Set(text.split(/[\s,;]+/).map((w) => w.trim()).filter(Boolean))];

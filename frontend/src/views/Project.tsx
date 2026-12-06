@@ -10,6 +10,7 @@ import { orgHref, People } from "../components/Person";
 import ProjectForm from "../components/ProjectForm";
 import Waiting from "../components/Waiting";
 import { useT } from "../i18n";
+import { newCommissionHref } from "../lib/cover";
 import { archiveProject, getProject, type Project as ProjectView } from "../lib/orgs";
 import { fileTask, listTasks, type Task } from "../lib/tasks";
 import { useProjectNames } from "../lib/useProjectNames";
@@ -96,7 +97,7 @@ export default function Project() {
             </button>
           )}
           {project && !project.archived && (
-            <Link to={`/commissions/new?project=${encodeURIComponent(projectId)}`} className="btn btn-go" {...tourTarget("project.post")}><Plus size={18} aria-hidden />{t("project.postHere")}</Link>
+            <Link to={newCommissionHref(projectId)} className="btn btn-go" {...tourTarget("project.post")}><Plus size={18} aria-hidden />{t("project.postHere")}</Link>
           )}
         </div>
       </div>

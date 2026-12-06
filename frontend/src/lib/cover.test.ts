@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { generateSecretKey, getPublicKey, nip19 } from "nostr-tools";
 import { isNpub } from "@tollbooth-dpyc/web";
-import { aheadFrom, audienceFrom, blankCover, coverFrom, rowsOf } from "./cover.ts";
+import { aheadFrom, audienceFrom, audienceToStart, blankCover, coverFrom, newCommissionHref, rowsOf } from "./cover.ts";
 import { endOfDay } from "./when.ts";
 
 const npub = () => nip19.npubEncode(getPublicKey(generateSecretKey()));
@@ -142,4 +142,16 @@ test("escrow needs an arbiter, a deemed grade, a mint and a refund date past any
   assert.deepEqual(rowsOf({ ...ok.cover, terms_version: "v1", terms_hash: "" }).refundDays, "28");
   const plain = coverFrom({ ...base, arbiter, mint }, grades);
   assert.ok("cover" in plain && plain.cover.escrow === false && plain.cover.escrow_mint === "" && plain.cover.refund_days === 0);
+});
+
+test("a new commission is written in the Project the link names", () => {
+  assert.equal(newCommissionHref("8f0c-p 1"), "/commissions/new?project=8f0c-p%201");
+});
+
+test("a form opens with who it already names, or else the Project's circle", () => {
+  const [a, b, c] = [npub(), npub(), npub()];
+  assert.deepEqual(audienceToStart([a], [b, c]), [a]);
+  assert.deepEqual(audienceToStart([], [b, c]), []);
+  assert.deepEqual(audienceToStart(undefined, [b, c]), [b, c]);
+  assert.deepEqual(audienceToStart(undefined, undefined), []);
 });

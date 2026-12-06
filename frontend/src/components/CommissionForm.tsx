@@ -11,7 +11,7 @@ import { formatSats } from "@tollbooth-dpyc/web";
 import { NpubField, NpubListField, tourTarget, useAppShell, useTour } from "@tollbooth-dpyc/web/react";
 import { say, useT } from "../i18n";
 import { BLOCKS, blockOf, summaryOf, type BlockId, type Shape } from "../lib/formBlocks";
-import { aheadFrom, audienceFrom, blankCover, coverFrom, failHoursOf, MAX_AUDIENCE, MAX_DELIVERABLES, rowsOf, windowHoursOf, type CoverRows, type MilestoneRow } from "../lib/cover";
+import { aheadFrom, audienceFrom, audienceToStart, blankCover, coverFrom, failHoursOf, MAX_AUDIENCE, MAX_DELIVERABLES, rowsOf, windowHoursOf, type CoverRows, type MilestoneRow } from "../lib/cover";
 import { aheadPct, MAX_AHEAD_PCT, MAX_MILESTONES, shareOf } from "../lib/money";
 import { lateFrom, MAX_GRADES, rubricFrom, starterRows, type GradeRow, type LateKind } from "../lib/rubric";
 import { MAX_LATE_STEPS, spanSaid, starterSteps, stepRowsOf, type StepRow, type Unit } from "../lib/late";
@@ -56,7 +56,7 @@ export default function CommissionForm({ editing, filing }: { editing?: Task; fi
   const [title, setTitle] = useState(editing?.title ?? "");
   const [description, setDescription] = useState(editing?.description ?? "");
   const [big, setBig] = useState(false);
-  const [audience, setAudience] = useState<string[]>(() => [...(editing?.audience ?? filing?.project.circle ?? [])]);
+  const [audience, setAudience] = useState<string[]>(() => audienceToStart(editing?.audience, filing?.project.circle));
   const [due, setDue] = useState(editing && editing.needed_by > now ? dayKeyOf(editing.needed_by) : dayFrom(now, 30));
   const [rows, setRows] = useState<GradeRow[]>(() => editing
     ? editing.rubric.grades.map((g) => ({ name: g.name, sats: String(g.sats), criteria: g.criteria }))

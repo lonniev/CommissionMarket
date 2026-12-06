@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import { Building2, FolderOpen, Plus } from "lucide-react";
 import { useT } from "../i18n";
 import { postableProjects, type OrgDetail, type ProjectSummary } from "../lib/orgs";
+import { newCommissionHref } from "../lib/cover";
 import { orgHref } from "./Person";
 import Waiting from "./Waiting";
 
@@ -46,7 +47,7 @@ export default function ProjectPicker() {
           </h2>
           <div className="flex flex-wrap gap-2">
             {projects.map((p) => (
-              <Link key={p.project_id} to={`/commissions/new?project=${encodeURIComponent(p.project_id)}`} className="chip">
+              <Link key={p.project_id} to={newCommissionHref(p.project_id)} className="chip">
                 <FolderOpen size={16} aria-hidden />{p.name}
               </Link>
             ))}
