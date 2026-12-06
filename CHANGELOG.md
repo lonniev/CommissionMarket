@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Changes not yet released live in `changelog.d/`, one file per change — see the README there for why, and `scripts/changelog.py` for what folds them in at release time.
 
+## [0.18.2] — 2026-12-06
+
+### Fixed
+
+- On My work, "By person" groups your commissions by client. Before, every commission you had claimed was grouped under your own name. Seen by the client or an invitee, "By person" is unchanged.
+
 ## [0.18.1] — 2026-12-05
 
 ### Changed
