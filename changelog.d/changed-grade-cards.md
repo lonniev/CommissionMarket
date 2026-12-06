@@ -1,1 +1,0 @@
-- The grade rows of the new-commission form are drawn by one shared `GradeCards` component, which the pitch form uses too. They look and behave as before.

@@ -5,6 +5,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Changes not yet released live in `changelog.d/`, one file per change — see the README there for why, and `scripts/changelog.py` for what folds them in at release time.
 
+## [0.20.0] — 2026-12-06
+
+### Added
+
+- Pitches. **Studio → Pitches** (`/studio/pitches`) lets an artist send one client a pitch: a note, a title, a brief, deliverables, grades in sats, a deposit, a needed-by day and the day it stops being open (Task Booth 0.14.0). The page lists the pitches sent and what became of each, and an open one can be withdrawn. Clients get a **Pitches** tab under Commissions, read only when opened. From there they can decline a pitch with a reason or choose **Commission from this pitch**, which opens `/commissions/new?pitch=<id>`: the Project is picked first, and the form starts from the proposal for that artist alone. Posting it accepts the pitch.
+
+### Changed
+
+- The grade rows of the new-commission form are drawn by one shared `GradeCards` component, which the pitch form uses too. They look and behave as before.
+
 ## [0.19.0] — 2026-12-06
 
 ### Added
