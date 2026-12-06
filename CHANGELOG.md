@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Changes not yet released live in `changelog.d/`, one file per change — see the README there for why, and `scripts/changelog.py` for what folds them in at release time.
 
+## [0.18.1] — 2026-12-05
+
+### Changed
+
+- The Hire/Studio toggle beside the page title is gone. Studio stays in the top navigation; the site opens on Commissions after sign-in, as it did before v0.18.0.
+
 ## [0.18.0] — 2026-12-05
 
 ### Added
