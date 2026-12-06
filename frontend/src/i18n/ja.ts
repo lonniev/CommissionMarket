@@ -998,9 +998,6 @@ const ja: Translation = {
   "language.title": "言語",
 
   "nav.studio": "スタジオ",
-  "lens.label": "依頼する／スタジオ",
-  "lens.hire": "依頼する",
-  "lens.studio": "スタジオ",
   "studio.title": "スタジオ",
   "studio.says": "あなたが受注者になっている依頼を依頼者ごとにまとめています。届いたもの、今請求できるもの、これからのもの、あなたの対応を待っているもの。各依頼者には、あなたとの自分の依頼だけが見えます。",
   "studio.dueNow": "今請求できる額",
@@ -1016,8 +1013,6 @@ const ja: Translation = {
   "studio.move.collect": "エスクローから受け取る",
   "studio.empty": "まだどの依頼でも受注者になっていません。依頼者があなたのnpubで招待し、あなたがその依頼を引き受けると、その依頼者の下にここで表示されます。",
   "studio.openToYou": "あなたに公開されている依頼",
-  "tours.studio.lens.title": "依頼する／スタジオ",
-  "tours.studio.lens.says": "同じnpubに二つの見方：「依頼する」はあなたが出した依頼、「スタジオ」は依頼者のためのあなたの仕事です。サイトは前回の場所で開きます。",
   "tours.studio.totals.title": "あなたのお金",
   "tours.studio.totals.says": "すべての依頼者について、届いた額、今請求できる額、これからの額。今後の予定には、まだ評価されていない仕事の最高評価の額を含みます。",
   "tours.studio.clients.title": "依頼者ごとのまとまり",

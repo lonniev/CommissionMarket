@@ -9,14 +9,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
 import CommissionRow from "../components/CommissionRow";
-import LensSwitch from "../components/LensSwitch";
 import { Person } from "../components/Person";
 import RankLine from "../components/RankLine";
 import Sats from "../components/Sats";
 import Waiting from "../components/Waiting";
 import { say, useT, type Translate } from "../i18n";
 import type { MessageKey } from "../i18n/en";
-import { keepLens } from "../lib/lens";
 import { booksOf, moneyOf, nextDueOf, nextMovesOf, totalOf, type ClientBook, type Money, type StudioMove } from "../lib/studio";
 import { listTasks, type Task } from "../lib/tasks";
 import { useProjectNames } from "../lib/useProjectNames";
@@ -97,7 +95,6 @@ export default function Studio() {
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [problem, setProblem] = useState("");
   useTour("studio", { ready: !!tasks });
-  useEffect(() => keepLens("studio"), []);
   const now = Math.floor(Date.now() / 1000);
 
   const load = useCallback(async () => {
@@ -117,7 +114,6 @@ export default function Studio() {
     <div className="page grid gap-3">
       <div className="toolbar">
         <h1 className="page-title">{t("studio.title")}</h1>
-        <span {...tourTarget("studio.lens")}><LensSwitch lens="studio" /></span>
         <div className="toolbar-actions">
           <button type="button" className="icon-btn" onClick={() => void load()} aria-label={t("actions.lookAgain")} title={t("actions.lookAgain")} {...tourTarget("studio.refresh")}>
             <RefreshCw size={18} aria-hidden />

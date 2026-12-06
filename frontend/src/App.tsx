@@ -5,7 +5,6 @@ import { AppShell, SiteNav, TourProvider, Wallet, matchesPath, useAppShell, useT
 import Waiting from "./components/Waiting";
 import { useT } from "./i18n";
 import { FiatProvider } from "./lib/FiatContext";
-import { LENS_HREF, readLens } from "./lib/lens";
 import { decorateTileWith } from "./lib/tiles";
 import { tours } from "./lib/tours";
 
@@ -168,8 +167,8 @@ function Site() {
         <main className="flex-1">
           <Suspense fallback={<div className="page"><div className="card panel"><Waiting heading={t("waiting.openingPage")} /></div></div>}>
             <Routes>
-              <Route index element={session.signedIn ? <Navigate to={LENS_HREF[readLens()]} replace /> : <Home />} />
-              <Route path="signin" element={session.signedIn ? <Navigate to={LENS_HREF[readLens()]} replace /> : <SignInPage />} />
+              <Route index element={session.signedIn ? <Navigate to="/commissions" replace /> : <Home />} />
+              <Route path="signin" element={session.signedIn ? <Navigate to="/commissions" replace /> : <SignInPage />} />
               <Route path="commissions" element={<SignedIn><Commissions /></SignedIn>} />
               <Route path="commissions/new" element={<SignedIn><NewCommission /></SignedIn>} />
               <Route path="commissions/:taskId" element={<SignedIn><Commission /></SignedIn>} />

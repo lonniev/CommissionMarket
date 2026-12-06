@@ -1,0 +1,1 @@
+- The Hire/Studio toggle beside the page title is gone. Studio stays in the top navigation; the site opens on Commissions after sign-in, as it did before v0.18.0.
