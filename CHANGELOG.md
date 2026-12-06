@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Changes not yet released live in `changelog.d/`, one file per change — see the README there for why, and `scripts/changelog.py` for what folds them in at release time.
 
+## [0.19.0] — 2026-12-06
+
+### Added
+
+- Artist profiles. The Studio links to **Your artist profile** (`/studio/profile`): a headline, disciplines, a few words about your work, a rate card in sats, availability and portfolio links, kept by Task Booth and never listed. It is readable by you alone, or by the npubs you invite, none of whom sees who else may; the page gives you the link to send them. An invited client reads it at `/artists/<npub>`, with your rank, and **Commission this artist** opens a new commission that only you may claim (`/commissions/new?artist=<npub>`, which keeps the artist through choosing a Project).
+
 ## [0.18.2] — 2026-12-06
 
 ### Fixed
