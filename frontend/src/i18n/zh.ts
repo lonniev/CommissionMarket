@@ -998,9 +998,6 @@ const zh: Translation = {
   "language.title": "语言",
 
   "nav.studio": "工作室",
-  "lens.label": "委托或工作室",
-  "lens.hire": "委托",
-  "lens.studio": "工作室",
   "studio.title": "工作室",
   "studio.says": "你作为承接方的每个委托，按委托方分组：已到账的、现在可收的、尚待到来的，以及等你处理的。每位委托方只能看到自己与你的委托。",
   "studio.dueNow": "现在可收",
@@ -1016,8 +1013,6 @@ const zh: Translation = {
   "studio.move.collect": "从托管中领取",
   "studio.empty": "你还不是任何委托的承接方。委托方通过 npub 邀请你；你接下其中一个委托后，它会显示在这里该委托方的名下。",
   "studio.openToYou": "向你开放的委托",
-  "tours.studio.lens.title": "委托或工作室",
-  "tours.studio.lens.says": "同一个 npub，两种视角：委托列出你发布的委托，工作室列出你为委托方做的工作。网站会在你上次所在的地方打开。",
   "tours.studio.totals.title": "你的钱",
   "tours.studio.totals.says": "所有委托方中已到账的、你现在可以开票的，以及尚待到来的。即将到来按尚未评级工作的最高等级计算。",
   "tours.studio.clients.title": "每位委托方一组",

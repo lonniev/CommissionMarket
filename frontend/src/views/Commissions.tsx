@@ -5,14 +5,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, FolderOpen, Plus, RefreshCw, Search, X } from "lucide-react";
 import CommissionRow from "../components/CommissionRow";
-import LensSwitch from "../components/LensSwitch";
 import { Person, shortNpub } from "../components/Person";
 import StandingBadge from "../components/StandingBadge";
 import Waiting from "../components/Waiting";
 import { useT } from "../i18n";
 import type { MessageKey } from "../i18n/en";
 import { grouped, matches, type Order } from "../lib/browse";
-import { keepLens } from "../lib/lens";
 import { isFinished, standingKey, type Standing } from "../lib/moves";
 import { listTasks, type Task } from "../lib/tasks";
 import { useProjectNames } from "../lib/useProjectNames";
@@ -65,8 +63,6 @@ export default function Commissions() {
   }, []);
 
   useEffect(() => { void load(); }, [load]);
-  useEffect(() => keepLens("hire"), []);
-
   const counts = useMemo(
     () => Object.fromEntries(TABS.map(({ tab: k }) => [k, (tasks ?? []).filter((x) => inTab(x, k)).length])) as Record<Tab, number>,
     [tasks],
@@ -87,7 +83,6 @@ export default function Commissions() {
     <div className="page grid gap-3">
       <div className="toolbar">
         <h1 className="page-title">{t("nav.commissions")}</h1>
-        <LensSwitch lens="hire" />
         <div className="toolbar-actions">
           <button type="button" className="icon-btn" onClick={() => void load()} aria-label={t("actions.lookAgain")} title={t("actions.lookAgain")} {...tourTarget("commissions.refresh")}>
             <RefreshCw size={18} aria-hidden />

@@ -1000,9 +1000,6 @@ const es: Translation = {
   "language.title": "Idioma",
 
   "nav.studio": "Estudio",
-  "lens.label": "Contratar o Estudio",
-  "lens.hire": "Contratar",
-  "lens.studio": "Estudio",
   "studio.title": "Estudio",
   "studio.says": "Cada encargo en el que eres el profesional, agrupado por cliente: lo que ha llegado, lo que vence ahora, lo que está por venir y lo que espera de ti. Cada cliente ve solo sus propios encargos contigo.",
   "studio.dueNow": "Vence ahora",
@@ -1018,8 +1015,6 @@ const es: Translation = {
   "studio.move.collect": "Cobra del depósito",
   "studio.empty": "Aún no eres el profesional de ningún encargo. Un cliente te invita por tu npub; cuando aceptas uno de sus encargos, aparece aquí bajo ese cliente.",
   "studio.openToYou": "Encargos abiertos para ti",
-  "tours.studio.lens.title": "Contratar o Estudio",
-  "tours.studio.lens.says": "El mismo npub, dos vistas: Contratar muestra los encargos que publicas, Estudio el trabajo que haces para tus clientes. El sitio se abre donde lo dejaste.",
   "tours.studio.totals.title": "Tu dinero",
   "tours.studio.totals.says": "Lo que ha llegado, lo que puedes facturar ahora y lo que está por venir, con todos tus clientes. Por venir cuenta la nota máxima del trabajo aún sin calificar.",
   "tours.studio.clients.title": "Un grupo por cliente",
