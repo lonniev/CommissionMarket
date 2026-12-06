@@ -28,6 +28,7 @@ const Orgs = lazy(() => import("./views/Orgs"));
 const Prices = lazy(() => import("./views/Prices"));
 const Studio = lazy(() => import("./views/Studio"));
 const StudioProfile = lazy(() => import("./views/StudioProfile"));
+const StudioPitches = lazy(() => import("./views/StudioPitches"));
 const ArtistPage = lazy(() => import("./views/ArtistPage"));
 const Project = lazy(() => import("./views/Project"));
 const Profile = lazy(() => import("./views/Profile"));
@@ -177,6 +178,7 @@ function Site() {
               <Route path="commissions/:taskId/edit" element={<SignedIn><EditCommission /></SignedIn>} />
               <Route path="studio" element={<SignedIn><Studio /></SignedIn>} />
               <Route path="studio/profile" element={<SignedIn><StudioProfile /></SignedIn>} />
+              <Route path="studio/pitches" element={<SignedIn><StudioPitches /></SignedIn>} />
               <Route path="artists/:npub" element={<SignedIn><ArtistPage /></SignedIn>} />
               <Route path="orgs" element={<SignedIn><Orgs /></SignedIn>} />
               <Route path="orgs/:orgId" element={<SignedIn><Org /></SignedIn>} />

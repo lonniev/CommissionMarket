@@ -1,7 +1,7 @@
 /**
  * Where a new commission is filed: a Project in an Organization you are in. A commission is
- * always filed in one, so the form opens only once a Project is chosen. An `artist` it was opened
- * for goes along to the form.
+ * always filed in one, so the form opens only once a Project is chosen. The artist or pitch it was
+ * opened for goes along to the form.
  */
 
 import { tourTarget, useTour } from "@tollbooth-dpyc/web/react";
@@ -10,11 +10,11 @@ import { Link } from "react-router-dom";
 import { Building2, FolderOpen, Plus } from "lucide-react";
 import { useT } from "../i18n";
 import { postableProjects, type OrgDetail, type ProjectSummary } from "../lib/orgs";
-import { newCommissionHref } from "../lib/cover";
+import { newCommissionHref, type StartFrom } from "../lib/cover";
 import { orgHref } from "./Person";
 import Waiting from "./Waiting";
 
-export default function ProjectPicker({ artist = "" }: { artist?: string }) {
+export default function ProjectPicker({ from = {} }: { from?: StartFrom }) {
   const t = useT();
   const [filed, setFiled] = useState<{ org: OrgDetail; projects: ProjectSummary[] }[] | null>(null);
   useTour("pick", { ready: !!filed });
@@ -48,7 +48,7 @@ export default function ProjectPicker({ artist = "" }: { artist?: string }) {
           </h2>
           <div className="flex flex-wrap gap-2">
             {projects.map((p) => (
-              <Link key={p.project_id} to={newCommissionHref(p.project_id, artist)} className="chip">
+              <Link key={p.project_id} to={newCommissionHref(p.project_id, from)} className="chip">
                 <FolderOpen size={16} aria-hidden />{p.name}
               </Link>
             ))}

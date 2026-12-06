@@ -119,7 +119,7 @@ export default function ArtistPage() {
       {profile && !yours && (
         <section className="card panel actions-row items-center">
           <span className="muted text-sm artist-commission-help">{t("artist.commissionHelp")}</span>
-          <Link to={newCommissionHref("", npub)} className="btn btn-go"><Plus size={18} aria-hidden />{t("artist.commission")}</Link>
+          <Link to={newCommissionHref("", { artist: npub })} className="btn btn-go"><Plus size={18} aria-hidden />{t("artist.commission")}</Link>
         </section>
       )}
     </div>

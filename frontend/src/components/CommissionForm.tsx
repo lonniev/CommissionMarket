@@ -6,7 +6,7 @@
 
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { FolderOpen, Maximize2, Plus, Trash2 } from "lucide-react";
+import { FolderOpen, Maximize2, Plus, Send, Trash2 } from "lucide-react";
 import { formatSats } from "@tollbooth-dpyc/web";
 import { NpubField, NpubListField, tourTarget, useAppShell, useTour } from "@tollbooth-dpyc/web/react";
 import { say, useT } from "../i18n";
@@ -18,9 +18,10 @@ import { MAX_LATE_STEPS, spanSaid, starterSteps, stepRowsOf, type StepRow, type 
 import { budgetLeft, coverFromDefaults, type Project } from "../lib/orgs";
 import { DEFAULT_WINDOW_HOURS, editTask, postTask, type Task } from "../lib/tasks";
 import { dayFrom, dayKeyOf, endOfDay } from "../lib/when";
-import { commissionHref, projectHref } from "./Person";
+import { commissionHref, Person, projectHref } from "./Person";
 import Sats from "./Sats";
 import EscrowFields from "./EscrowFields";
+import GradeCards from "./GradeCards";
 import RankLine from "./RankLine";
 import FormBlock, { blockAnchor } from "./FormBlock";
 import TermsFields from "./TermsFields";
@@ -31,6 +32,7 @@ import { reachable } from "../lib/unfurl";
 import type { GlossaryKey } from "../lib/glossary";
 import { gradeRowsOf, milestoneRowsOf, type Draft, withAnswers } from "../lib/draft";
 import type { Proposal } from "./DraftAssist";
+import { formFromPitch, type Pitch } from "../lib/pitches";
 
 const DraftAssist = lazy(() => import("./DraftAssist"));
 const MarkdownEditor = lazy(() => import("@tollbooth-dpyc/web/markdown").then((m) => ({ default: m.MarkdownEditor })));
@@ -47,6 +49,8 @@ export interface Filing {
   project: Project;
   /** The one artist it is written for, in place of the Project's circle. */
   artist?: string;
+  /** The pitch it is posted from: it starts from the proposal and is for the pitch's artist alone. */
+  pitch?: Pitch;
 }
 
 export default function CommissionForm({ editing, filing }: { editing?: Task; filing?: Filing }) {
@@ -54,25 +58,26 @@ export default function CommissionForm({ editing, filing }: { editing?: Task; fi
   const go = useNavigate();
   const t = useT();
   const now = Math.floor(Date.now() / 1000);
+  const pitched = filing?.pitch && !editing ? formFromPitch(filing.pitch.proposal, now) : null;
 
-  const [title, setTitle] = useState(editing?.title ?? "");
-  const [description, setDescription] = useState(editing?.description ?? "");
+  const [title, setTitle] = useState(editing?.title ?? pitched?.title ?? "");
+  const [description, setDescription] = useState(editing?.description ?? pitched?.description ?? "");
   const [big, setBig] = useState(false);
-  const [audience, setAudience] = useState<string[]>(() => audienceToStart(editing?.audience, filing?.project.circle, filing?.artist));
-  const [due, setDue] = useState(editing && editing.needed_by > now ? dayKeyOf(editing.needed_by) : dayFrom(now, 30));
+  const [audience, setAudience] = useState<string[]>(() => audienceToStart(editing?.audience, filing?.project.circle, filing?.pitch?.artist ?? filing?.artist));
+  const [due, setDue] = useState(editing && editing.needed_by > now ? dayKeyOf(editing.needed_by) : pitched?.due || dayFrom(now, 30));
   const [rows, setRows] = useState<GradeRow[]>(() => editing
     ? editing.rubric.grades.map((g) => ({ name: g.name, sats: String(g.sats), criteria: g.criteria }))
-    : starterRows(t));
+    : pitched?.rows.length ? pitched.rows : starterRows(t));
   const [lateKind, setLateKind] = useState<LateKind>(editing?.late.kind ?? "full");
   const [latePct, setLatePct] = useState(editing?.late.kind === "discount" ? String(editing.late.pct_per_day) : "5");
   const [steps, setSteps] = useState<StepRow[]>(() => (editing?.late.kind === "steps" ? stepRowsOf(editing.late.steps) : starterSteps()));
   const setStep = (i: number, change: Partial<StepRow>) => setSteps((list) => list.map((s, j) => (j === i ? { ...s, ...change } : s)));
-  const [deposit, setDeposit] = useState(editing ? String(editing.deposit_pct || "") : "10");
+  const [deposit, setDeposit] = useState(editing ? String(editing.deposit_pct || "") : pitched ? pitched.deposit : "10");
   const [milestones, setMilestones] = useState<MilestoneRow[]>(
     () => (editing?.milestones ?? []).map((m) => ({ name: m.name, day: dayKeyOf(m.due_at), pct: String(m.pct) })),
   );
   const [cover, setCover] = useState<CoverRows>(() => (editing || !filing ? rowsOf(editing?.cover ?? null)
-    : coverFromDefaults(blankCover(), filing.project.defaults)));
+    : { ...coverFromDefaults(blankCover(), filing.project.defaults), ...(pitched ? { deliverables: pitched.deliverables } : {}) }));
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
   // Points a draft left to settle; Post stays shut while any are.
@@ -111,7 +116,6 @@ export default function CommissionForm({ editing, filing }: { editing?: Task; fi
   const top = Math.max(0, ...rows.map((r) => satsOf(r.sats)));
   const ahead = aheadPct(pctOf(deposit), milestones.map((m) => pctOf(m.pct)));
   const gradeNames = rows.map((r) => r.name.trim()).filter(Boolean);
-  const setRow = (i: number, change: Partial<GradeRow>) => setRows((list) => list.map((r, j) => (j === i ? { ...r, ...change } : r)));
   const setMilestone = (i: number, change: Partial<MilestoneRow>) =>
     setMilestones((list) => list.map((m, j) => (j === i ? { ...m, ...change } : m)));
   const setCoverField = <K extends keyof CoverRows>(key: K, value: CoverRows[K]) => setCover((c) => ({ ...c, [key]: value }));
@@ -168,7 +172,7 @@ export default function CommissionForm({ editing, filing }: { editing?: Task; fi
     setBusy(true);
     try {
       const task = editing ? await editTask(editing.task_id, terms)
-        : await postTask(filing ? { ...terms, org_id: filing.project.org_id, project_id: filing.project.project_id } : terms);
+        : await postTask(filing ? { ...terms, org_id: filing.project.org_id, project_id: filing.project.project_id, pitch_id: filing.pitch?.pitch_id } : terms);
       go(commissionHref(task.task_id));
     } catch (e) {
       setProblem((e as Error).message);
@@ -258,22 +262,7 @@ export default function CommissionForm({ editing, filing }: { editing?: Task; fi
     ),
     grades: (
       <>
-          {rows.map((row, i) => (
-            <div key={i} className="grade-card" {...(i === 0 ? tourTarget("compose.grade") : {})}>
-              <div className="grade-card-head">
-                <input className="field" value={row.name} maxLength={60} onChange={(e) => setRow(i, { name: e.target.value })}
-                  placeholder={t("form.gradeName")} aria-label={t("form.gradeNumber", { n: i + 1 })} />
-                <input className="field num text-right sats-field" value={row.sats} inputMode="numeric" onChange={(e) => setRow(i, { sats: e.target.value })}
-                  placeholder="sats" aria-label={t("form.gradeSats")} />
-                <button type="button" className="icon-btn" onClick={() => setRows((list) => list.filter((_, j) => j !== i))}
-                  aria-label={t("form.removeGrade")} title={t("form.removeGrade")}>
-                  <Trash2 size={16} aria-hidden />
-                </button>
-              </div>
-              <input className="field" value={row.criteria} maxLength={500} onChange={(e) => setRow(i, { criteria: e.target.value })}
-                placeholder={t("form.gradeCriteria")} aria-label={t("form.gradeCriteria")} />
-            </div>
-          ))}
+          <GradeCards rows={rows} onChange={setRows} first={tourTarget("compose.grade")} />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="muted text-sm" {...tourTarget("compose.top")}>{t("form.top")} <Sats sats={top} /> <Word of="grade" badge align="left" /></span>
             {rows.length < MAX_GRADES && (
@@ -449,6 +438,9 @@ export default function CommissionForm({ editing, filing }: { editing?: Task; fi
               <span className="muted">· {t("form.budgetLeft")} <Sats sats={budgetLeft(filing.project.budget_sats, filing.project.totals) ?? 0} /></span>
             )}
           </p>
+        )}
+        {filing?.pitch && !editing && (
+          <p className="filing"><Send size={16} aria-hidden /><span>{t("pitch.postingFrom")} <Person npub={filing.pitch.artist} /></span></p>
         )}
 
         {!editing && (
