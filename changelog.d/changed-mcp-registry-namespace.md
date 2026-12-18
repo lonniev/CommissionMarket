@@ -1,0 +1,1 @@
+- The Official MCP Registry name moves to the `com.tollbooth-dpyc/*` namespace (`com.tollbooth-dpyc/taskbooth-mcp`).

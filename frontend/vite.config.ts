@@ -27,7 +27,7 @@ export default defineConfig({
       mcpUrl: "https://taskbooth-mcp.fastmcp.app/mcp",
       toolPrefix: "taskbooth",
       source: "https://github.com/lonniev/CommissionMarket",
-      registryName: "io.github.lonniev/taskbooth-mcp",
+      registryName: "com.tollbooth-dpyc/taskbooth-mcp",
       body: "agent-guide.md",
     }),
   ],
