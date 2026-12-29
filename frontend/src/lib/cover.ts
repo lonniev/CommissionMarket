@@ -62,6 +62,10 @@ const whole = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim())
 export interface StartFrom {
   artist?: string;
   pitch?: string;
+  /** The source record another system opened it from, as a URI. */
+  ref?: string;
+  /** A title to start with. */
+  title?: string;
 }
 
 /**
@@ -69,7 +73,7 @@ export interface StartFrom {
  * Without a Project the page asks for one first, and keeps the rest.
  */
 export function newCommissionHref(projectId: string, from: StartFrom = {}): string {
-  const asks = [["project", projectId], ["artist", from.artist ?? ""], ["pitch", from.pitch ?? ""]].filter(([, v]) => v);
+  const asks = [["project", projectId], ["artist", from.artist ?? ""], ["pitch", from.pitch ?? ""], ["ref", from.ref ?? ""], ["title", from.title ?? ""]].filter(([, v]) => v);
   return `/commissions/new${asks.length ? "?" : ""}${asks.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
 }
 

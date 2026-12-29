@@ -311,6 +311,8 @@ const ja: Translation = {
   "form.descriptionPlaceholder": "閲覧室に飾る油彩の肖像画、24 × 30インチ。椅子に座った斜め向きの構図で、1980年代の写真をもとに描きます。",
   "form.bigEditor": "大きなエディタ",
   "form.filedIn": "所属プロジェクト",
+  "source.fromFolioSteward": "FolioSteward から",
+  "source.from": "参照元",
   "form.budgetLeft": "予算残り",
   "form.markdown": "Markdownが使えます（見出し、リスト、リンク）。",
   "form.audience": "引き受けられる受注者",

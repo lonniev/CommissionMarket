@@ -311,6 +311,8 @@ const hi: Translation = {
   "form.descriptionPlaceholder": "तैल रंगों में एक पोर्ट्रेट, 24 × 30 इंच, वाचनालय में टाँगने के लिए। बैठी मुद्रा, तीन-चौथाई दृश्य, 1980 के दशक की तस्वीरों पर आधारित।",
   "form.bigEditor": "बड़ा एडिटर",
   "form.filedIn": "प्रोजेक्ट",
+  "source.fromFolioSteward": "FolioSteward से",
+  "source.from": "स्रोत",
   "form.budgetLeft": "बजट शेष",
   "form.markdown": "Markdown काम करता है: शीर्षक, सूचियाँ, लिंक।",
   "form.audience": "कौन-से पेशेवर स्वीकार कर सकते हैं",

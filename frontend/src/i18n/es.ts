@@ -311,6 +311,8 @@ const es: Translation = {
   "form.descriptionPlaceholder": "Un retrato al óleo de 24 × 30 pulgadas, para colgar en la sala de lectura. Sentado, en vista de tres cuartos, a partir de las fotografías de los años ochenta.",
   "form.bigEditor": "Editor amplio",
   "form.filedIn": "Archivado en",
+  "source.fromFolioSteward": "Desde FolioSteward",
+  "source.from": "Origen",
   "form.budgetLeft": "de presupuesto disponible",
   "form.markdown": "Se admite Markdown: títulos, listas, enlaces.",
   "form.audience": "Profesionales que pueden aceptarlo",
