@@ -313,6 +313,8 @@ export const en = {
   "form.descriptionPlaceholder": "An oil portrait, 24 × 30 in, to hang in the reading room. Seated, three-quarter view, after the 1980s photographs.",
   "form.bigEditor": "Bigger editor",
   "form.filedIn": "Filed in",
+  "source.fromFolioSteward": "From FolioSteward",
+  "source.from": "Source",
   "form.budgetLeft": "budget left",
   "form.markdown": "Markdown works: headings, lists, links.",
   "form.audience": "Professionals who may claim it",

@@ -311,6 +311,8 @@ const fr: Translation = {
   "form.descriptionPlaceholder": "Un portrait à l'huile, 60 × 75 cm, pour la salle de lecture. Le sujet est assis, de trois quarts, d'après les photographies des années 1980.",
   "form.bigEditor": "Éditeur agrandi",
   "form.filedIn": "Classée dans",
+  "source.fromFolioSteward": "Depuis FolioSteward",
+  "source.from": "Source",
   "form.budgetLeft": "de budget restant",
   "form.markdown": "Le Markdown fonctionne : titres, listes, liens.",
   "form.audience": "Prestataires qui peuvent la prendre en charge",

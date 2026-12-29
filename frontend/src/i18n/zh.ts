@@ -311,6 +311,8 @@ const zh: Translation = {
   "form.descriptionPlaceholder": "一幅油画肖像，24 × 30 英寸，挂在阅览室。坐姿，四分之三侧面，参照 1980 年代的照片。",
   "form.bigEditor": "放大编辑器",
   "form.filedIn": "归入",
+  "source.fromFolioSteward": "来自 FolioSteward",
+  "source.from": "来源",
   "form.budgetLeft": "预算余额",
   "form.markdown": "支持 Markdown：标题、列表、链接。",
   "form.audience": "受邀承接这项工作的人",

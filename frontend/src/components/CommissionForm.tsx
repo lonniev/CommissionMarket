@@ -6,7 +6,7 @@
 
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { FolderOpen, Maximize2, Plus, Send, Trash2 } from "lucide-react";
+import { FolderOpen, Link2, Maximize2, Plus, Send, Trash2 } from "lucide-react";
 import { formatSats } from "@tollbooth-dpyc/web";
 import { NpubField, NpubListField, tourTarget, useAppShell, useTour } from "@tollbooth-dpyc/web/react";
 import { say, useT } from "../i18n";
@@ -17,6 +17,7 @@ import { lateFrom, MAX_GRADES, rubricFrom, starterRows, type GradeRow, type Late
 import { MAX_LATE_STEPS, spanSaid, starterSteps, stepRowsOf, type StepRow, type Unit } from "../lib/late";
 import { budgetLeft, coverFromDefaults, type Project } from "../lib/orgs";
 import { DEFAULT_WINDOW_HOURS, editTask, postTask, type Task } from "../lib/tasks";
+import { refsForPost, sourceFrom } from "../lib/sourceRef";
 import { dayFrom, dayKeyOf, endOfDay } from "../lib/when";
 import { commissionHref, Person, projectHref } from "./Person";
 import Sats from "./Sats";
@@ -51,6 +52,10 @@ export interface Filing {
   artist?: string;
   /** The pitch it is posted from: it starts from the proposal and is for the pitch's artist alone. */
   pitch?: Pitch;
+  /** The source record another system opened it from, shown read-only and posted as the task's refs. */
+  ref?: string;
+  /** A title to start with. */
+  title?: string;
 }
 
 export default function CommissionForm({ editing, filing }: { editing?: Task; filing?: Filing }) {
@@ -60,7 +65,7 @@ export default function CommissionForm({ editing, filing }: { editing?: Task; fi
   const now = Math.floor(Date.now() / 1000);
   const pitched = filing?.pitch && !editing ? formFromPitch(filing.pitch.proposal, now) : null;
 
-  const [title, setTitle] = useState(editing?.title ?? pitched?.title ?? "");
+  const [title, setTitle] = useState(editing?.title ?? pitched?.title ?? filing?.title ?? "");
   const [description, setDescription] = useState(editing?.description ?? pitched?.description ?? "");
   const [big, setBig] = useState(false);
   const [audience, setAudience] = useState<string[]>(() => audienceToStart(editing?.audience, filing?.project.circle, filing?.pitch?.artist ?? filing?.artist));
@@ -172,7 +177,11 @@ export default function CommissionForm({ editing, filing }: { editing?: Task; fi
     setBusy(true);
     try {
       const task = editing ? await editTask(editing.task_id, terms)
-        : await postTask(filing ? { ...terms, org_id: filing.project.org_id, project_id: filing.project.project_id, pitch_id: filing.pitch?.pitch_id } : terms);
+        : await postTask({
+            ...terms,
+            ...(filing ? { org_id: filing.project.org_id, project_id: filing.project.project_id, pitch_id: filing.pitch?.pitch_id } : {}),
+            ...refsForPost(filing?.ref),
+          });
       go(commissionHref(task.task_id));
     } catch (e) {
       setProblem((e as Error).message);
@@ -441,6 +450,12 @@ export default function CommissionForm({ editing, filing }: { editing?: Task; fi
         )}
         {filing?.pitch && !editing && (
           <p className="filing"><Send size={16} aria-hidden /><span>{t("pitch.postingFrom")} <Person npub={filing.pitch.artist} /></span></p>
+        )}
+        {filing?.ref && !editing && (
+          <p className="filing" data-testid="commission-source">
+            <Link2 size={16} aria-hidden />
+            <span>{t(sourceFrom(filing.ref) === "foliosteward" ? "source.fromFolioSteward" : "source.from")} <span className="mono">{filing.ref}</span></span>
+          </p>
         )}
 
         {!editing && (

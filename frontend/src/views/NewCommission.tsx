@@ -6,6 +6,7 @@ import Waiting from "../components/Waiting";
 import { useT } from "../i18n";
 import { getProject, type Project } from "../lib/orgs";
 import { getPitch, type Pitch } from "../lib/pitches";
+import { sourceRefOf, sourceTitleOf } from "../lib/sourceRef";
 
 /**
  * A new commission, filed in the Project `?project=` names and started from its circle and terms; without one, pick it first.
@@ -17,6 +18,8 @@ export default function NewCommission() {
   const projectId = params.get("project") ?? "";
   const artist = params.get("artist") ?? "";
   const pitchId = params.get("pitch") ?? "";
+  const ref = sourceRefOf(params.get("ref"));
+  const title = sourceTitleOf(params.get("title"));
   const t = useT();
   const [project, setProject] = useState<Project | null>(null);
   const [pitch, setPitch] = useState<Pitch | null>(null);
@@ -29,8 +32,8 @@ export default function NewCommission() {
     if (projectId && pitchId) getPitch(pitchId).then(setPitch, (e: Error) => setProblem(e.message));
   }, [projectId, pitchId]);
 
-  if (!projectId) return <ProjectPicker from={{ artist, pitch: pitchId }} />;
+  if (!projectId) return <ProjectPicker from={{ artist, pitch: pitchId, ref, title }} />;
   if (problem) return <div className="page"><p className="card panel error">{problem}</p></div>;
   if (!project || (pitchId && !pitch)) return <div className="page"><div className="card panel"><Waiting heading={t("waiting.fetchingProject")} /></div></div>;
-  return <CommissionForm filing={{ project, artist, pitch: pitch ?? undefined }} />;
+  return <CommissionForm filing={{ project, artist, pitch: pitch ?? undefined, ref, title }} />;
 }

@@ -1,0 +1,1 @@
+- `/commissions/new` accepts `?ref=`, a source record URI such as `folio://office/<office_id>/asset/<id>`, and `?title=`. The form shows the ref read-only ("From FolioSteward" for a `folio://` ref), starts from the title, and posts the ref as the task's `refs`. The Project picker keeps both when no Project is named.
