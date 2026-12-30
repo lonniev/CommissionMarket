@@ -2,6 +2,7 @@
 
 import { BookA, BookOpen, ChevronRight, Coffee, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
+import GuidesTabs from "../components/GuidesTabs";
 import { useT } from "../i18n";
 import type { MessageKey } from "../i18n/en";
 import { useLessons } from "../lib/content";
@@ -32,6 +33,7 @@ export default function Learn() {
   const library = useLessons();
   return (
     <div className="page grid gap-4">
+      <GuidesTabs />
       <div className="grid gap-1">
         <h1 className="page-title">{t("learn.title")}</h1>
         <p className="muted">{t("learn.lead")}</p>

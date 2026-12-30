@@ -50,8 +50,7 @@ const ja: Translation = {
   "form.badWindow.appeal": "異議の期限は時間または日の整数で、最大{{max}}日です。",
   "form.badWindow.ruling": "仲裁者の裁定期限は時間または日の整数で、最大{{max}}日です。",
   "form.badWindow.pay": "支払期限は時間または日の整数で、最大{{max}}日です。",
-  "filing.title": "この依頼をどこに登録しますか？",
-  "filing.says": "依頼は、あなたが所属する組織のプロジェクトに登録します。プロジェクトを選ぶと、そのメンバーと条件でフォームが始まります。",
+  "filing.title": "依頼（組織別）",
   "filing.noProjects": "あなたの組織にはまだ開いているプロジェクトがありません。依頼を登録するには、プロジェクトを開いてください。",
   "filing.noOrgs": "まだどの組織にも所属していません。依頼を登録するには、組織を作るか参加を依頼してください。",
   "filing.toOrgs": "組織へ",
@@ -115,6 +114,7 @@ const ja: Translation = {
   "rep.count.opinionsInTime": "期限内の意見",
   "nav.learn": "学ぶ",
   "nav.guide": "ガイド",
+  "nav.guides": "ガイド一覧",
 
   "footer.monetizedWith": "収益化基盤:",
   "footer.patentPending": "特許出願中 (US Prov. 64/045,999)",

@@ -38,7 +38,6 @@ export default function ProjectPicker({ from = {} }: { from?: StartFrom }) {
   return (
     <div className="page grid gap-3">
       <h1 className="page-title">{t("filing.title")}</h1>
-      <p className="muted">{t("filing.says")}</p>
       {problem && <p className="error">{problem}</p>}
       {!filed && !problem && <Waiting heading={t("waiting.fetchingList")} />}
       {(filed ?? []).filter((f) => f.projects.length).map(({ org, projects }, i) => (

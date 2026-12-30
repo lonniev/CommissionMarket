@@ -52,8 +52,7 @@ export const en = {
   "form.badWindow.appeal": "The time to appeal is a whole number of hours or days, at most {{max}} days.",
   "form.badWindow.ruling": "The arbiter's time to rule is a whole number of hours or days, at most {{max}} days.",
   "form.badWindow.pay": "The time to pay is a whole number of hours or days, at most {{max}} days.",
-  "filing.title": "Where is this commission filed?",
-  "filing.says": "A commission is filed in a Project of an Organization you are in. Pick the Project; the form starts from its circle and terms.",
+  "filing.title": "Commissions (by Organization)",
   "filing.noProjects": "Your Organizations have no open Projects yet. Open one to file commissions in.",
   "filing.noOrgs": "You are not in an Organization yet. Make one, or ask to join one, to file commissions in.",
   "filing.toOrgs": "Go to Organizations",
@@ -117,6 +116,7 @@ export const en = {
   "rep.count.opinionsInTime": "Opinions in time",
   "nav.learn": "Learn",
   "nav.guide": "Guide",
+  "nav.guides": "Guides",
 
   "footer.monetizedWith": "Monetized with",
   "footer.patentPending": "Patent Pending (US Prov. 64/045,999)",

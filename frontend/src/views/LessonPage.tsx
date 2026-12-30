@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useT } from "../i18n";
 import { useLessons } from "../lib/content";
+import GuidesTabs from "../components/GuidesTabs";
 import Word from "../components/Word";
 
 export default function LessonPage() {
@@ -16,6 +17,7 @@ export default function LessonPage() {
 
   return (
     <div className="page grid gap-3">
+      <GuidesTabs />
       <div className="toolbar">
         <Link to="/learn" className="btn btn-quiet"><ArrowLeft size={18} aria-hidden />{t("nav.learn")}</Link>
       </div>

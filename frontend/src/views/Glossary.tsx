@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Landmark } from "lucide-react";
 import { tourTarget, useTour } from "@tollbooth-dpyc/web/react";
+import GuidesTabs from "../components/GuidesTabs";
 import { useT } from "../i18n";
 import { clauseHref } from "../lib/clauses";
 import { useGlossary } from "../lib/content";
@@ -28,6 +29,7 @@ export default function Glossary() {
   }, [hash]);
   return (
     <div className="page grid gap-4">
+      <GuidesTabs />
       <header className="card panel flex flex-wrap items-center gap-3">
         <div className="grid min-w-0 flex-1 basis-72 gap-1">
           <h1 className="page-title">{t("glossary.title")}</h1>

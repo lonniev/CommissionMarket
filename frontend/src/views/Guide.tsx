@@ -5,6 +5,7 @@ import { BadgeCheck, FilePen, FileSignature, Hand, Landmark, MonitorPlay, Packag
 import { Tx, WalletChooser, useTourReplay, useTourSwitch } from "@tollbooth-dpyc/web/react";
 import { useT, WORDS } from "../i18n";
 import type { MessageKey } from "../i18n/en";
+import GuidesTabs from "../components/GuidesTabs";
 import PlayByPlay from "../components/PlayByPlay";
 import Word from "../components/Word";
 import type { GlossaryKey } from "../lib/glossary";
@@ -50,6 +51,7 @@ export default function Guide() {
   const t = useT();
   return (
     <div className="page grid gap-4">
+      <GuidesTabs />
       <h1 className="page-title">{t("guide.title")}</h1>
       <h2 className="section-title">{t("guide.steps")}</h2>
       <ol className="step-cards">

@@ -50,8 +50,7 @@ const zh: Translation = {
   "form.badWindow.appeal": "申诉期限是整数个小时或天，最多 {{max}} 天。",
   "form.badWindow.ruling": "仲裁人裁决期限是整数个小时或天，最多 {{max}} 天。",
   "form.badWindow.pay": "付款期限是整数个小时或天，最多 {{max}} 天。",
-  "filing.title": "这个委托归入哪里？",
-  "filing.says": "委托归入你所在组织的一个项目。选择项目后，表单会从它的成员和条款开始。",
+  "filing.title": "委托（按组织）",
   "filing.noProjects": "你的组织还没有开放的项目。开一个项目来归入委托。",
   "filing.noOrgs": "你还不在任何组织中。创建一个，或申请加入一个，来归入委托。",
   "filing.toOrgs": "前往组织",
@@ -115,6 +114,7 @@ const zh: Translation = {
   "rep.count.opinionsInTime": "按时的意见",
   "nav.learn": "学习",
   "nav.guide": "指南",
+  "nav.guides": "指南",
 
   "footer.monetizedWith": "变现方案由",
   "footer.patentPending": "专利申请中 (US Prov. 64/045,999)",

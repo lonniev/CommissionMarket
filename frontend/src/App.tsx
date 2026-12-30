@@ -1,7 +1,8 @@
 import { lazy, Suspense, useMemo, type ReactNode } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { BookA, BookOpen, BriefcaseBusiness, Building2, CalendarDays, Coffee, Compass, Palette, Receipt, Scale, ScrollText, Wallet as WalletIcon } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, Building2, CalendarDays, Palette, Receipt, Scale, ScrollText, Wallet as WalletIcon } from "lucide-react";
 import { AppShell, SiteNav, TourProvider, Wallet, matchesPath, useAppShell, useTour } from "@tollbooth-dpyc/web/react";
+import { isGuidesPath } from "./components/GuidesTabs";
 import Waiting from "./components/Waiting";
 import { useT } from "./i18n";
 import { FiatProvider } from "./lib/FiatContext";
@@ -41,25 +42,22 @@ const PAGES = [
   { href: "/studio", label: "nav.studio", icon: <Palette size={18} aria-hidden /> },
   { href: "/calendar", label: "nav.calendar", icon: <CalendarDays size={18} aria-hidden /> },
   { href: "/arbitration", label: "nav.arbitration", icon: <Scale size={18} aria-hidden /> },
-  { href: "/learn", label: "nav.learn", icon: <BookOpen size={18} aria-hidden /> },
-  { href: "/glossary", label: "nav.glossary", icon: <BookA size={18} aria-hidden /> },
-  { href: "/guide", label: "nav.guide", icon: <Compass size={18} aria-hidden /> },
-  { href: "/catalog", label: "nav.catalog", icon: <Coffee size={18} aria-hidden /> },
+  { href: "/guide", label: "nav.guides", icon: <BookOpen size={18} aria-hidden /> },
   { href: "/prices", label: "nav.prices", icon: <Receipt size={18} aria-hidden /> },
   { href: "/wallet", label: "nav.wallet", icon: <WalletIcon size={18} aria-hidden /> },
 ] as const;
 
 const NAV_CLASSES = {
-  root: "flex flex-wrap items-center gap-2",
-  nav: "relative",
-  list: "flex flex-wrap gap-1",
+  root: "site-nav",
+  nav: "site-nav-pages",
+  list: "site-nav-list",
   item: "chip",
   active: "chip chip-on",
   toggle: "chip",
   menu: "site-menu left-0",
   menuItem: "site-menu-item",
   menuItemActive: "site-menu-item text-[var(--tb-accent)]",
-  end: "ml-auto flex items-center gap-3",
+  end: "site-nav-end",
   account: "relative",
   accountButton: "rounded-full",
   accountMenu: "site-menu right-0",
@@ -69,6 +67,9 @@ const NAV_CLASSES = {
   accountLink: "site-menu-item",
   signOut: "site-menu-item w-full text-left",
 };
+
+/** Fold the page chips below desktop width so the bar stays one row and the avatar stays top-right. */
+const NAV_COLLAPSE = "(max-width: 1279px)";
 
 function Brand() {
   return (
@@ -84,28 +85,29 @@ function Nav() {
   const { pathname } = useLocation();
   const t = useT();
   if (!session.signedIn) {
+    const guidesOn = isGuidesPath(pathname);
     return (
-      <header className="site-bar flex flex-wrap items-center gap-2 px-4 py-2.5">
-        <Brand />
-        <span className="ml-auto flex flex-wrap items-center gap-2">
-          <Link to="/guide" className="chip">{t("nav.guide")}</Link>
-          <Link to="/learn" className="chip">{t("nav.learn")}</Link>
-          <Link to="/glossary" className="chip">{t("nav.glossary")}</Link>
-          <Link to="/catalog" className="chip">{t("nav.catalog")}</Link>
-          <Link to="/prices" className="chip">{t("nav.prices")}</Link>
-        </span>
-        <Link to="/signin" className="chip chip-accent">{t("nav.signIn")}</Link>
+      <header className="site-bar">
+        <div className="site-guest">
+          <Brand />
+          <span className="site-guest-links">
+            <Link to="/guide" className={guidesOn ? "chip chip-on" : "chip"} aria-current={guidesOn ? "page" : undefined}>{t("nav.guides")}</Link>
+            <Link to="/prices" className={matchesPath(pathname, "/prices") ? "chip chip-on" : "chip"} aria-current={matchesPath(pathname, "/prices") ? "page" : undefined}>{t("nav.prices")}</Link>
+          </span>
+          <Link to="/signin" className="chip chip-accent site-guest-signin">{t("nav.signIn")}</Link>
+        </div>
       </header>
     );
   }
   return (
-    <header className="site-bar px-4 py-2">
+    <header className="site-bar">
       <SiteNav
         brand={<Brand />}
         items={PAGES.map((p) => ({ ...p, label: t(p.label) }))}
-        isActive={(href) => matchesPath(pathname, href)}
+        isActive={(href) => (href === "/guide" ? isGuidesPath(pathname) : matchesPath(pathname, href))}
         renderLink={({ href, ...p }) => <Link to={href} {...p} />}
         account={{ npub: session.npub, links: [{ href: "/profile", label: t("nav.profile") }, { href: "/terms", label: t("nav.terms") }], onSignOut: session.signOut }}
+        collapse={NAV_COLLAPSE}
         classNames={NAV_CLASSES}
       />
     </header>
@@ -190,6 +192,7 @@ function Site() {
               <Route path="people/:npub" element={<PersonPage />} />
               <Route path="terms" element={<Terms />} />
               <Route path="terms-of-use" element={<TermsOfUse />} />
+              <Route path="guides" element={<Navigate to="/guide" replace />} />
               <Route path="guide" element={<Guide />} />
               <Route path="learn" element={<Learn />} />
               <Route path="glossary" element={<Glossary />} />
