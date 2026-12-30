@@ -50,8 +50,7 @@ const fr: Translation = {
   "form.badWindow.appeal": "Le délai de recours est un nombre entier d'heures ou de jours, au plus {{max}} jours.",
   "form.badWindow.ruling": "Le délai de décision de l'arbitre est un nombre entier d'heures ou de jours, au plus {{max}} jours.",
   "form.badWindow.pay": "Le délai de paiement est un nombre entier d'heures ou de jours, au plus {{max}} jours.",
-  "filing.title": "Où ranger cette commande ?",
-  "filing.says": "Une commande est rangée dans un Projet d'une Organisation dont tu fais partie. Choisis le Projet ; le formulaire part de son cercle et de ses conditions.",
+  "filing.title": "Commandes (par Organisation)",
   "filing.noProjects": "Tes Organisations n'ont pas encore de Projet ouvert. Ouvres-en un pour y ranger des commandes.",
   "filing.noOrgs": "Tu ne fais encore partie d'aucune Organisation. Crée-en une, ou demande à en rejoindre une, pour y ranger des commandes.",
   "filing.toOrgs": "Aller aux Organisations",
@@ -115,6 +114,7 @@ const fr: Translation = {
   "rep.count.opinionsInTime": "Avis à temps",
   "nav.learn": "Apprendre",
   "nav.guide": "Guide",
+  "nav.guides": "Guides",
 
   "footer.monetizedWith": "Monétisé avec",
   "footer.patentPending": "Brevet en instance (US Prov. 64/045,999)",

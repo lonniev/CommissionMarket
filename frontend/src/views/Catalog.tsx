@@ -6,6 +6,7 @@ import { ExternalLink } from "lucide-react";
 import { CAFE_URL, PRODUCT_PAGE_SIZE } from "@tollbooth-dpyc/web";
 import { PageControls, tourTarget, useTour } from "@tollbooth-dpyc/web/react";
 import { CollectionTile } from "../components/Cafe";
+import GuidesTabs from "../components/GuidesTabs";
 import Waiting from "../components/Waiting";
 import { useT } from "../i18n";
 import { useCollections, useProducts } from "../lib/cafe";
@@ -23,6 +24,7 @@ export default function Catalog() {
   useTour("catalog", { ready: !!found?.length });
   return (
     <div className="page grid gap-4">
+      <GuidesTabs />
       <header className="card panel flex flex-wrap items-center gap-3">
         <div className="grid min-w-0 flex-1 basis-72 gap-1">
           <h1 className="page-title">{t("cafe.title")}</h1>
@@ -51,6 +53,7 @@ export function CatalogCollection() {
   const controls = { root: "flex flex-wrap items-center justify-center gap-2", chip: "chip", label: "px-2" };
   return (
     <div className="page grid gap-4">
+      <GuidesTabs />
       <header className="card panel flex flex-wrap items-center gap-3">
         <div className="grid min-w-0 flex-1 basis-80 gap-1">
           <Link to="/catalog" className="ent text-sm">{t("cafe.title")}</Link>

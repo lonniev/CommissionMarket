@@ -50,8 +50,7 @@ const es: Translation = {
   "form.badWindow.appeal": "El plazo para apelar es un número entero de horas o días, como máximo {{max}} días.",
   "form.badWindow.ruling": "El plazo del árbitro es un número entero de horas o días, como máximo {{max}} días.",
   "form.badWindow.pay": "El plazo para pagar es un número entero de horas o días, como máximo {{max}} días.",
-  "filing.title": "¿Dónde se archiva este encargo?",
-  "filing.says": "Un encargo se archiva en un Proyecto de una Organización de la que formas parte. Elige el Proyecto; el formulario parte de su círculo y sus condiciones.",
+  "filing.title": "Encargos (por Organización)",
   "filing.noProjects": "Tus Organizaciones aún no tienen Proyectos abiertos. Abre uno para archivar encargos.",
   "filing.noOrgs": "Aún no formas parte de ninguna Organización. Crea una, o pide unirte a una, para archivar encargos.",
   "filing.toOrgs": "Ir a Organizaciones",
@@ -115,6 +114,7 @@ const es: Translation = {
   "rep.count.opinionsInTime": "Opiniones a tiempo",
   "nav.learn": "Aprender",
   "nav.guide": "Guía",
+  "nav.guides": "Guías",
 
   "footer.monetizedWith": "Monetizado con",
   "footer.patentPending": "Patente en trámite (US Prov. 64/045,999)",

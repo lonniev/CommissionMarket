@@ -1,0 +1,1 @@
+- Learn, Guide, Glossary and Catalog sit under one Guides item in the top bar; `/learn`, `/guide`, `/glossary` and `/catalog` still open, and Guides stays current on those pages. The Profile avatar stays on the top-right of the header. The new-commission Project picker is titled Commissions (by Organization).
