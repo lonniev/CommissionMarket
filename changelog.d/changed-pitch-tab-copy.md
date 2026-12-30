@@ -1,0 +1,1 @@
+- The Pitches tab copy is shorter. Received pitches say "For your buying consideration." Studio pitches open with "Propose work for one client to commission."
